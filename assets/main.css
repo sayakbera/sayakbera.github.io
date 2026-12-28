@@ -1,7 +1,7 @@
 /* ==========================================================================
    Sayak Bera — portfolio site stylesheet
    Single shared file for layout (minima-style header/nav/footer),
-   dark mode, and every page's component styles. 
+   dark mode, and every page's component styles.
    Loaded once by every page so nothing is duplicated or out of sync between pages.
    ========================================================================== */
 
@@ -114,13 +114,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* ==========================================================================
    HOME PAGE — hero + layout grid (UPDATED)
    ========================================================================== */
-.hero-container { 
-  display: grid; 
-  grid-template-columns: 300px 1fr 340px; 
+.hero-container {
+  display: grid;
+  grid-template-columns: 300px 1fr 340px;
   grid-template-areas: "left middle right";
-  gap: 40px; 
-  margin-bottom: 60px; 
-  align-items: start; 
+  gap: 40px;
+  margin-bottom: 60px;
+  align-items: start;
 }
 
 /* Left Column: Fixed */
@@ -185,13 +185,37 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* Threshold 2 (Smartphones) */
 @media (max-width: 850px) {
   .hero-container {
-    grid-template-columns: 1fr;
-    justify-items: center; 
-    grid-template-areas: "left" "middle" "right";
+    display: block; /* Allows text to wrap around the floated left column */
   }
-  .hero-left { position: static; max-width: 500px; width: 100%; }
-  .hero-middle { text-align: center; }
-  .card-subtitle { justify-content: center; gap: 10px; }
+  .hero-left {
+    position: static;
+    float: left;
+    width: 45%;
+    max-width: 220px;
+    margin: 0 16px 12px 0;
+  }
+  .hero-left .resume-btn {
+    font-size: 0.85em;
+    padding: 10px 6px;
+  }
+  .hero-middle {
+    display: block; /* Must be block (not flex) so paragraphs wrap under the photo */
+    text-align: left;
+  }
+  .hero-bio h3 {
+    font-size: 1.35em !important;
+    margin-bottom: 10px !important;
+  }
+  .hero-highlights,
+  .resume-section,
+  .hero-right {
+    clear: both;
+    margin-top: 30px;
+  }
+  .card-subtitle {
+    justify-content: space-between;
+    gap: 10px;
+  }
 }
 
 /* ==========================================================================
@@ -260,30 +284,30 @@ details.video-dropdown summary::before { content: "▶"; margin-right: 8px; font
 .research-container { max-width: 900px; margin: 0 auto; } /* Optimized width for comfortable reading */
 .research-intro { text-align: center; margin-bottom: 60px; color: #555; font-size: 1.1em; max-width: 760px; margin-left: auto; margin-right: auto; }
 
-.research-section { 
-  display: flex; 
+.research-section {
+  display: flex;
   flex-direction: column; /* Stacks image on top, text on bottom */
-  align-items: flex-start; 
+  align-items: flex-start;
   gap: 25px; /* Spacing between the image and the text */
-  margin-bottom: 80px; 
+  margin-bottom: 80px;
   width: 100%;
 }
-.research-section.reverse { 
+.research-section.reverse {
   flex-direction: column; /* Ignores the previous reverse class so everything is uniform */
 }
 
 .research-media { width: 100%; display: block; }
 .research-info { width: 100%; display: block; }
 
-.research-img { 
-  width: 100%; 
+.research-img {
+  width: 100%;
   aspect-ratio: 16 / 9; /* Strictly 16:9 */
-  object-fit: cover; 
-  border-radius: 12px; 
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
-  transition: transform 0.3s ease; 
-  display: block; 
-  margin: 0; 
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  display: block;
+  margin: 0;
 }
 .research-img:hover { transform: translateY(-3px); }
 
@@ -293,18 +317,18 @@ details.video-dropdown summary::before { content: "▶"; margin-right: 8px; font
 
 /* Responsive threshold: Stacks and center-aligns everything below the image */
 @media (max-width: 950px) {
-  .research-section, .research-section.reverse { 
-    flex-direction: column; 
-    align-items: center; 
-    text-align: center; 
+  .research-section, .research-section.reverse {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
-  .research-media, .research-info { 
-    flex: 1 1 auto; 
-    width: 100%; 
-    max-width: 800px; 
+  .research-media, .research-info {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 800px;
   }
-  .research-img { 
-    height: auto; 
+  .research-img {
+    height: auto;
     aspect-ratio: 16 / 9; /* Prevents the image from being distorted when stacked */
   }
 }
